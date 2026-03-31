@@ -20,7 +20,6 @@
     --text: #e8eaf0;
     --text-dim: #7b82a0;
     --text-muted: #444c6a;
-    --interim: #4fc3f755;
     --mono: 'IBM Plex Mono', monospace;
     --sans: 'IBM Plex Sans', sans-serif;
   }
@@ -36,7 +35,6 @@
     padding: 32px 16px 60px;
   }
 
-  /* Subtle grid background */
   body::before {
     content: '';
     position: fixed;
@@ -60,7 +58,6 @@
     gap: 20px;
   }
 
-  /* Header */
   .header {
     display: flex;
     align-items: flex-end;
@@ -91,7 +88,6 @@
     color: var(--text-dim);
   }
 
-  /* Browser warning */
   .browser-warning {
     background: #2a1a1a;
     border: 1px solid var(--red);
@@ -103,7 +99,6 @@
     display: none;
   }
 
-  /* Meeting info */
   .meeting-info {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -132,14 +127,9 @@
     outline: none;
     transition: border-color 0.15s;
   }
-  .field input:focus {
-    border-color: var(--accent);
-  }
-  .field input::placeholder {
-    color: var(--text-muted);
-  }
+  .field input:focus { border-color: var(--accent); }
+  .field input::placeholder { color: var(--text-muted); }
 
-  /* Controls */
   .controls {
     display: flex;
     align-items: center;
@@ -163,10 +153,7 @@
     color: #0a1a0a;
   }
   .btn-record:hover { filter: brightness(1.1); }
-  .btn-record.recording {
-    background: var(--red);
-    color: #fff;
-  }
+  .btn-record.recording { background: var(--red); color: #fff; }
   .btn-record .dot {
     width: 10px;
     height: 10px;
@@ -174,9 +161,7 @@
     background: currentColor;
     opacity: 0.9;
   }
-  .btn-record.recording .dot {
-    animation: pulse 1.2s infinite;
-  }
+  .btn-record.recording .dot { animation: pulse 1.2s infinite; }
 
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
@@ -194,10 +179,7 @@
     cursor: pointer;
     transition: all 0.15s;
   }
-  .btn-clear:hover {
-    border-color: var(--red);
-    color: var(--red);
-  }
+  .btn-clear:hover { border-color: var(--red); color: var(--red); }
 
   .status-area {
     margin-left: auto;
@@ -221,7 +203,6 @@
   }
   .status-dot.error { background: var(--red); }
 
-  /* Timer */
   .timer {
     font-family: var(--mono);
     font-size: 0.75rem;
@@ -229,7 +210,6 @@
     padding: 0 4px;
   }
 
-  /* Transcript panel */
   .transcript-panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -281,10 +261,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    align-items: flex-start;
     padding: 20px 0;
   }
-  .placeholder-text span { display: block; }
 
   .transcript-segment {
     margin-bottom: 12px;
@@ -298,14 +276,12 @@
     margin-bottom: 2px;
   }
   .segment-text { color: var(--text); }
-
   .interim-text {
     color: var(--accent);
     opacity: 0.6;
     font-style: italic;
   }
 
-  /* Copy panel */
   .copy-panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -338,16 +314,8 @@
     cursor: pointer;
     transition: all 0.15s;
   }
-  .btn-copy:hover {
-    background: var(--accent);
-    color: var(--bg);
-  }
-  .btn-copy.copied {
-    background: var(--green);
-    border-color: var(--green);
-    color: #0a1a0a;
-  }
-  .btn-copy svg { flex-shrink: 0; }
+  .btn-copy:hover { background: var(--accent); color: var(--bg); }
+  .btn-copy.copied { background: var(--green); border-color: var(--green); color: #0a1a0a; }
 
   .copy-hint {
     margin-left: auto;
@@ -356,10 +324,7 @@
     color: var(--text-muted);
   }
 
-  /* AI prompt */
-  .prompt-box {
-    padding: 16px;
-  }
+  .prompt-box { padding: 16px; }
   .prompt-label {
     font-family: var(--mono);
     font-size: 0.68rem;
@@ -397,7 +362,6 @@
   .btn-copy-prompt:hover { border-color: var(--accent); color: var(--accent); }
   .btn-copy-prompt.copied { border-color: var(--green); color: var(--green); }
 
-  /* Footer note */
   .footer-note {
     font-family: var(--mono);
     font-size: 0.68rem;
@@ -473,7 +437,7 @@
     </div>
     <div class="prompt-box">
       <div class="prompt-label">AI Summary Prompt (auto-included with "Copy with AI Prompt")</div>
-      <div class="prompt-text" id="promptPreview">Please summarize the following meeting transcript. Include:
+      <div class="prompt-text">Please summarize the following meeting transcript. Include:
 
 1. ATTENDEES & TOPICS: Who was mentioned and what subjects were covered.
 2. KEY DECISIONS: Any decisions that were made during the meeting.
@@ -494,10 +458,8 @@ Transcript:
 </div>
 
 <script>
-  // Set default date
   document.getElementById('meetingDate').valueAsDate = new Date();
 
-  // Browser support check
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
     document.getElementById('browserWarning').style.display = 'block';
@@ -510,10 +472,9 @@ Transcript:
   let recognition = null;
   let isRecording = false;
   let finalTranscript = '';
-  let segments = []; // {time, text}
+  let segments = [];
   let timerInterval = null;
   let startTime = null;
-  let restartTimeout = null;
 
   function formatTime(ms) {
     const s = Math.floor(ms / 1000);
@@ -539,10 +500,9 @@ Transcript:
     const placeholder = document.getElementById('placeholderText');
 
     if (segments.length === 0 && !interimText) {
-      placeholder.style.display = '';
+      body.innerHTML = '<div class="placeholder-text"><span>Press START RECORDING and allow microphone access.</span><span>Speak clearly &mdash; text will appear here in real time.</span></div>';
       return;
     }
-    placeholder.style.display = 'none';
 
     let html = '';
     for (const seg of segments) {
@@ -568,13 +528,12 @@ Transcript:
 
   function setStatus(state, text) {
     const dot = document.getElementById('statusDot');
-    const statusText = document.getElementById('statusText');
     dot.className = 'status-dot' + (state === 'active' ? ' active' : state === 'error' ? ' error' : '');
-    statusText.textContent = text;
+    document.getElementById('statusText').textContent = text;
   }
 
   function startRecognition() {
-    if (!SpeechRecognition) return;
+    if (!SpeechRecognition || !isRecording) return;
 
     recognition = new SpeechRecognition();
     recognition.continuous = true;
@@ -604,22 +563,19 @@ Transcript:
     };
 
     recognition.onerror = (event) => {
-      if (event.error === 'no-speech') return; // common, ignore
+      if (event.error === 'no-speech') return;
       if (event.error === 'not-allowed') {
         setStatus('error', 'Mic access denied');
         stopRecording();
         return;
       }
-      setStatus('error', `Error: ${event.error}`);
+      // For all other errors, just let onend handle the restart
     };
 
     recognition.onend = () => {
-      // Auto-restart if still supposed to be recording
+      // Instantly restart — no delay, no status change, seamless
       if (isRecording) {
-        setStatus('active', 'Reconnecting...');
-        restartTimeout = setTimeout(() => {
-          if (isRecording) startRecognition();
-        }, 300);
+        startRecognition();
       }
     };
 
@@ -628,11 +584,7 @@ Transcript:
 
   function toggleRecording() {
     if (!SpeechRecognition) return;
-    if (!isRecording) {
-      startRecording();
-    } else {
-      stopRecording();
-    }
+    isRecording ? stopRecording() : startRecording();
   }
 
   function startRecording() {
@@ -654,10 +606,11 @@ Transcript:
     isRecording = false;
 
     if (recognition) {
+      recognition.onend = null; // Prevent restart trigger on manual stop
       recognition.stop();
       recognition = null;
     }
-    clearTimeout(restartTimeout);
+
     clearInterval(timerInterval);
 
     const btn = document.getElementById('recordBtn');
@@ -673,9 +626,6 @@ Transcript:
     segments = [];
     document.getElementById('timer').textContent = '';
     document.getElementById('wordCount').textContent = '0 words';
-    document.getElementById('placeholderText').style.display = '';
-    document.getElementById('transcriptBody').innerHTML = document.getElementById('placeholderText').outerHTML;
-    document.getElementById('placeholderText').style.display = '';
     setStatus('', 'Ready');
     renderTranscript('');
   }
@@ -698,11 +648,11 @@ Transcript:
 ---`;
   }
 
-  function flashBtn(id) {
+  function flashBtn(id, originalHTML) {
     const btn = document.getElementById(id);
     btn.classList.add('copied');
     const orig = btn.innerHTML;
-    btn.innerHTML = btn.innerHTML.replace(/(COPY[^<]*)/,  'COPIED');
+    btn.textContent = 'COPIED';
     setTimeout(() => {
       btn.classList.remove('copied');
       btn.innerHTML = orig;
@@ -711,21 +661,18 @@ Transcript:
 
   function copyTranscript() {
     if (!finalTranscript.trim()) { alert('Nothing to copy yet.'); return; }
-    const text = buildHeader() + finalTranscript;
-    navigator.clipboard.writeText(text).then(() => flashBtn('copyBtn'));
+    navigator.clipboard.writeText(buildHeader() + finalTranscript).then(() => flashBtn('copyBtn'));
   }
 
   function copyWithPrompt() {
     if (!finalTranscript.trim()) { alert('Nothing to copy yet.'); return; }
-    const text = getPrompt() + '\n\n' + buildHeader() + finalTranscript;
-    navigator.clipboard.writeText(text).then(() => flashBtn('copyWithPromptBtn'));
+    navigator.clipboard.writeText(getPrompt() + '\n\n' + buildHeader() + finalTranscript).then(() => flashBtn('copyWithPromptBtn'));
   }
 
   function copyPromptOnly() {
     navigator.clipboard.writeText(getPrompt()).then(() => flashBtn('copyPromptBtn'));
   }
 
-  // Init render
   renderTranscript('');
 </script>
 </body>
