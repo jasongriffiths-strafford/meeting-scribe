@@ -1,560 +1,732 @@
 <!DOCTYPE html>
-<html lang="en_US-US" dir="ltr">
+<html lang="en">
 <head>
-	<title>
-	Apple Store for Education Institution : Page Not Found Error Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Transcriber</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta charset="utf-8">
-	<meta name="format-detection" content="telephone=no">
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2332;
+    --border: #2a3050;
+    --accent: #4fc3f7;
+    --accent2: #7c4dff;
+    --red: #ef5350;
+    --green: #66bb6a;
+    --text: #e8eaf0;
+    --text-dim: #7b82a0;
+    --text-muted: #444c6a;
+    --interim: #4fc3f755;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
 
-	<meta name="keywords">
-<meta name="description">
-<meta name="robots" content="index,follow">
-<script type="text/javascript" src="/asb2bstorefront/ruxitagentjs_ICANVfhqrux_10327251022105625.js" data-dtconfig="app=b778a2602da5f57b|ssc=1|owasp=1|featureHash=ICANVfhqrux|rdnt=1|uxrgce=1|cuc=pv67z6iw|mel=100000|dpvc=1|md=mdcc1=a#storetitle ^rb span ^rb div ^rb div ^rb ul ^rb li:nth-child(2) ^rb span.col-sm-7.profile-title-details,mdcc2=bs.pageName|lastModification=1767432702719|tp=500,50,0|srbbv=2|agentUri=/asb2bstorefront/ruxitagentjs_ICANVfhqrux_10327251022105625.js|reportUrl=/asb2bstorefront/rb_a19bab1e-3751-46cb-ae63-da9e461bfbfa|rid=RID_-521417508|rpid=1765191034|domain=apple.com"></script><link rel="shortcut icon" type="image/x-icon" media="all"  href="/asb2bstorefront/_ui/responsive/theme-apple/images/favicon/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="/asb2bstorefront/_ui/responsive/theme-apple/images/favicon/apple-touch-icon.png" />
-	<link rel="icon" type="image/png" sizes="32x32" href="/asb2bstorefront/_ui/responsive/theme-apple/images/favicon/favicon-32x32.png" />
-	<link rel="icon" type="image/png" sizes="16x16" href="/asb2bstorefront/_ui/responsive/theme-apple/images/favicon/favicon-16x16.png" />
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+  }
 
-    <link rel="preload" as="font" href='/asb2bstorefront/_ui/responsive/theme-apple/fonts/sfpro/SFProText-Regular.woff2' type="font/woff2" crossorigin/>
-     <link rel="preload" as="font" href="/asb2bstorefront/_ui/responsive/theme-apple/fonts/sfpro/SFProText-Regular.woff" type="font/woff" crossorigin/>
-     <link rel="preload" as="font" href="/asb2bstorefront/_ui/responsive/theme-apple/fonts/sfpro/SFProText-Regular.eot" type="font/eot" crossorigin/>
-     <link rel="preload" as="font" href="/asb2bstorefront/_ui/responsive/theme-apple/fonts/sfpro/SFProText-Regular.ttf" type="font/ttf" crossorigin/>
-     <link rel="preload" as="font" href="/asb2bstorefront/_ui/responsive/theme-apple/fonts/sfpro/SFProText-Regular.svg#svgFontName" type="image/svg+xml" crossorigin/>
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
 
-	<link rel="stylesheet" type="text/css" media="all" href="/asb2bstorefront/wro/apple_responsive_style.css?random=1772054635432" />
-		
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
 
+  /* Header */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+  .header-left h1 {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .header-left p {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 3px;
+    font-family: var(--mono);
+  }
+  .browser-badge {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
 
+  /* Browser warning */
+  .browser-warning {
+    background: #2a1a1a;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #ef9a9a;
+    display: none;
+  }
 
+  /* Meeting info */
+  .meeting-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .field input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--accent);
+  }
+  .field input::placeholder {
+    color: var(--text-muted);
+  }
 
+  /* Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
+  .btn-record {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+    background: var(--green);
+    color: #0a1a0a;
+  }
+  .btn-record:hover { filter: brightness(1.1); }
+  .btn-record.recording {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn-record .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.9;
+  }
+  .btn-record.recording .dot {
+    animation: pulse 1.2s infinite;
+  }
 
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
 
+  .btn-clear {
+    padding: 12px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-clear:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
 
+  .status-area {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+  .status-dot.active {
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse 1.5s infinite;
+  }
+  .status-dot.error { background: var(--red); }
 
+  /* Timer */
+  .timer {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    padding: 0 4px;
+  }
 
+  /* Transcript panel */
+  .transcript-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .word-count {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
 
+  .transcript-body {
+    padding: 20px;
+    min-height: 280px;
+    max-height: 420px;
+    overflow-y: auto;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
 
-<link rel="stylesheet" href="https://www.apple.com/wss/fonts/?families=SF+Pro,v3:100,200,400,500,600,700,800,900|SF+Pro+AR,v3">
+  .transcript-body::-webkit-scrollbar { width: 6px; }
+  .transcript-body::-webkit-scrollbar-track { background: transparent; }
+  .transcript-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .placeholder-text {
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+  .placeholder-text span { display: block; }
+
+  .transcript-segment {
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+  .segment-time {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .segment-text { color: var(--text); }
+
+  .interim-text {
+    color: var(--accent);
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  /* Copy panel */
+  .copy-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .copy-actions {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-copy {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 5px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-copy:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-copy.copied {
+    background: var(--green);
+    border-color: var(--green);
+    color: #0a1a0a;
+  }
+  .btn-copy svg { flex-shrink: 0; }
+
+  .copy-hint {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  /* AI prompt */
+  .prompt-box {
+    padding: 16px;
+  }
+  .prompt-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .prompt-text {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+    white-space: pre-wrap;
+  }
+  .btn-copy-prompt {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-copy-prompt:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-copy-prompt.copied { border-color: var(--green); color: var(--green); }
+
+  /* Footer note */
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: 4px;
+  }
+</style>
 </head>
+<body>
+<div class="container">
 
-<body class="page-pageNotFoundErrorPage pageType-ContentPage template-pages-error-appleGlobalErrorPage pageLabel-pageNotFoundErrorPage direction-ltr language-en_US ">
-	<div class="branding-mobile hidden-md hidden-lg">
-			<div class="js-mobile-logo">
-				</div>
-		</div>
-		
-		<div class="yCmsContentSlot">
-</div><input hidden id="countryCode" value="US">
-
-<span class="revisionIdUrl" hidden aria-hidden="true" data-url="/asb2bstorefront/asb2b/en_US/USD/revisionId"></span>
-
-<span class="oopsPageUrl" data-url ="/asb2bstorefront/asb2b/en_US/USD/sessionExpired" hidden></span>
-
-<span class="serverError" data-url ="/asb2bstorefront/asb2b/en_US/USD/serverError" hidden></span>
-
-<span class="launchDateUrl" hidden aria-hidden="true" data-url="/asb2bstorefront/asb2b/en_US/USD/releaseDate"></span>
-<span id="previewModeUrl" hidden aria-hidden="true" data-url="/asb2bstorefront/asb2b/en_US/USD/campaign/preview"></span>
-<header class = " "> 
-			<div class="container-fluid top-bar" >
-					<div class="container">
-						<div class="row userprofile-bar js-header-search">
-							<div class="col-xl-9 col-lg-8 col-md-7 col-sm-7 col-12 pr-0 pl-3 px-3" id="titleandsearch">
-								<div class="store-title float-md-left form-inline col-xs-12" id="storetitle">							
-									<a href="/asb2bstorefront/asb2b/en_US/USD/?isContinue=true" class="d-none d-sm-block">
-												Apple Store for STRAFFORD SCHOOL</a>
-											
-										<span class="dropdown">
-									<button class="user-name dropdown-toggle" data-toggle="dropdown" aria-expanded="false" aria-label="Profile" >Welcome,&nbsp;Jason Griffiths</button>
-									<div class="dropdown-menu dropdown-menu-right animated fadeInDown">
-										<div class="profile">
-										<h2 id="profile">Your Profile</h2>
-										<ul role="list" aria-labelledby="profile" class="displayonly-horizontal-form">
-											<li class="row"><span class="col-sm-5 profile-title">Name:&nbsp;</span><span class="col-sm-7 profile-title-details">Jason Griffiths</span></li>
-											<li class="row"><span class="col-sm-5 profile-title">Email:&nbsp;</span><span class="col-sm-7 profile-title-details">jason.griffiths@strafford.k12.nh.us</span></li>
-											<!-- use CSS text transform to uppercase -->
-											<li class="row"><span class="col-sm-5 profile-title">Company:&nbsp;</span><span class="col-sm-7 profile-title-details text-transform-u">STRAFFORD SCHOOL<br>ATTN: TECH DIRECTOR</span></li>
-											<li class="row"><span class="col-sm-5 profile-title">Account:&nbsp;</span><span class="col-sm-7 profile-title-details">55533</span></li>
-											<li class="row"><span class="col-sm-5 profile-title">Role:&nbsp;</span><span class="col-sm-7 profile-title-details">Purchaser</span></li>
-										</ul>
-										</div>
-									</div>
-                                        <span class=" ">
-                                        </span>
-								</span>
-									</div>
-								<span class="placeholderToLoadFont"></span>
-								</div>
-							
-							
-					<div class="col-xl-3 col-lg-4 col-md-5 col-sm-5 col-12 pl-0 pr-0">
-								<ul class="nav quick-links">
-								<li class="nav-item topsearch">
-										<button class="btn btn-search icon-sm icon-search s-button btn-modal" aria-label="search" aria-haspopup="true" id="topsearch"></button>
-									</li>
-								<!-- To Do : move this hamburger menu as component  -->
-									<li class="nav-item dropdown cart-menu">
-										<button class="btn btn-search dropdown-toggle icon-sm icon-hamburger"
-																	data-toggle="dropdown"
-																	aria-label="Quick Links"
-																	aria-expanded="false">
-										</button>
-										<div class="dropdown-menu dropdown-menu-right animated fadeInDown">
-											<ul role="list" class="list-unstyled" aria-label="Quick Links">
-												<li>
-														<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/orderbypartnumber" data-uniqid="addbypart" data-analytics="Order By Part Number">
-															Order by Part Numbers<span class="info">
-																Add multiple items to cart.</span> 
-														</a>
-													</li>
-												<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/mass-order/status" data-uniqid="massorderrequest" data-analytics="Mass Order Request" >
-																Mass Order Requests<span class="info">
-																	Search, view and upload mass order request.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/proposal/search" data-uniqid="proposals" data-analytics="Proposals" >
-																Proposals<span class="info">
-																	Retrieve proposals submitted  for review.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/my-account/my-quotes" data-uniqid="quotations" data-analytics="Quotes from Apple" >
-																Quotes from Apple<span class="info">
-																	Convert quotes  for purchase.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/template/search" data-uniqid="templates" data-analytics="Templates" >
-																Saved Order Templates<span class="info">
-																	Retrieve previously created templates.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/saved-cart/search" data-uniqid="savedcart" data-analytics="Saved Cart" >
-																Saved Cart<span class="info">
-																	Review a cart created on the public store.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/order/status" data-uniqid="orderstatus" data-analytics="Order Status" >
-																Order Status<span class="info">
-																	Check the status of orders and returns.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/invoice/search" data-uniqid="invoicereprint" data-analytics="Invoice Search" >
-																Invoices<span class="info">
-																	Search, view, and reprint duplicate invoices.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/return-request/search" data-uniqid="returnrequests" data-analytics="Return Requests" >
-																Return Requests<span class="info">
-																	Request a product return authorization.</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<li>
-															<a class="dropdown-item" href="/asb2bstorefront/asb2b/en_US/USD/payment-plan/search" data-uniqid="paymentplan" data-analytics="Payment Plan" >
-																Payment Plan <span class="info">
-																	Check status of applications</span> 
-																	<span class="visually-hidden"> (Opens in a new window) </span>
-															</a>
-														</li>
-													<div class="dropdown-divider m-0"></div>
-														<li>
-															<a class="dropdown-item pb-10 pt-10 signOutLink" href="/asb2bstorefront/asb2b/en_US/USD/logoutPage">
-																Sign Out</a>
-														</li>
-													</ul>
-										</div>	
-									
-									</li>
-									<li class="yCmsContentSlot">
-<li class="nav-item cartTracker"><a
-		href="/asb2bstorefront/asb2b/en_US/USD/cart?c=true">
-			<span class="icon-md icon-cart js-minicart" aria-label="Your Cart"></span>
-				</a></li>
-	</li></ul>
-							</div>
-						</div>
-
-					<div class="row top-nav-search" id="headersearch">
-                        <div class="col-md-6 mx-auto">
-                            <div class="yCmsComponent">
-<form name="search_form_SearchBox" method="get"
-		action="/asb2bstorefront/asb2b/en_US/USD/search/">
-		<div class="form-group mb-0 mt-0 searchBox">
-			<input type="text" id="js-site-search-input"
-					class="form-control form-control-sm typeahead search-product js-site-search-input" name="text" value="" placeholder="Search Text Here"
-                     placeholder="Search Text Here"
-					data-options="{
-						&#034;autocompleteUrl&#034; : &#034;/asb2bstorefront/asb2b/en_US/USD/search/autocomplete/SearchBox&#034;,
-						&#034;minCharactersBeforeRequest&#034; : &#034;2&#034;,
-						&#034;waitTimeBeforeRequest&#034; : &#034;500&#034;,
-						&#034;displayProductImages&#034; : &#034;true&#034;
-					}" aria-autocomplete="list" role="combobox">
-			<div class="assertiveTextPlaceholderEle visually-hidden" aria-hidden="true"><span class="resultsCount"></span> Results are available. Use up and down arrow to choose the option.</div>
-			<div aria-live="assertive" class="screen-reader-text"></div>
-			<button type="submit" class="visually-hidden" aria-label="Submit" id="submitSearch">Submit</button>
-			<button type="button" class="visually-hidden" aria-label="Cancel" id="cancelSearch">Cancel</button>
-
-		</div>
-	</form>
-
-</div></div>
-                    </div>
-
-					</div>
-				</div>
-			<a id="skiptonavigation"></a>
-			</header>
-	<div class="loader-icon d-none">
-	<img src="/asb2bstorefront/_ui/responsive/common/images/small-spinner.gif" alt="Loader" />
-</div>
-
-<div id="consoleLogEnabled" data-consoleLogEnabled=false data-apsLogEnabled=false class="aria-hidden"></div>
-
-<div class="yCmsContentSlot container-fluid">
-</div><a id="skip-to-content"></a>
-		
-		
-				<main role="main">
-		<section class="container">
-			<div class="row">
-				<div class="col-md-10 mt-100 offset-md-1 text-center">
-					<h1 class="yCmsComponent display-4">
-<div class="content">Oops!</div></h1><h2 class="yCmsComponent thin-font">
-<div class="content">An error has occurred during your session. Please try your transaction again. If error persists, please click on &#34;Contact Us&#34; below to reach Apple Support.</div></h2><date class="yCmsComponent">
-03/23/2026</date><p class="yCmsComponent">
-<a href ="https://ecommerce2.apple.com:443/sso/asb2b/external/asb2bstorefront"><span class="icon icon-after icon-chevronright">Return to Store Menu</span></a> </p></div>
-				<div class="col-md-10 mt-100 offset-md-1">
-					<div class="yCmsComponent">
-</div></div>
-			</div>
-		</section>
-	</main>
-
-<footer class="container-fluid footerglobal rtl-text-right" role="contentinfo">
-	<div class="container">
-	<div class="row footer-bottom">
-		<div class="col-md-9">Copyright © 2026  Apple Inc. All rights reserved.<a href="/content/b2b/static-v2/en/US/EDU-K12/TermsofUse.html" target="_blank">Terms of Use<span class="visually-hidden"> (Opens in a new window)</span> 
-					</a>
-				
-							|
-						<a href="/content/b2b/static-v2/en/US/EDU-K12/SecurityandPrivacy.html" target="_blank">Privacy Policy<span class="visually-hidden"> (Opens in a new window)</span> 
-					</a>
-				
-							|
-						<a href="/content/b2b/static-v2/en/US/EDU-K12/acceptance.html" target="_blank">Sales Policies<span class="visually-hidden"> (Opens in a new window)</span> 
-					</a>
-				</div>
-		<div class="col-md-3 text-right">
-			<a href="/content/b2b/static-v2/en/US/EDU-K12/help.html" target="_blank">Help<span class="visually-hidden"> (Opens in a new window)</span>
-					</a>
-					
-						|
-						<a href="/content/b2b/static-v2/en/US/EDU-K12/contact_internal.html" target="_blank">Contact Us<span class="visually-hidden"> (Opens in a new window)</span>
-					</a>
-					</div>
-		</div>
-</div>
-<span class="general-optional-text visually-hidden" id="optional-text" aria-hidden="true">Optional</span>
-</footer>
-<!-- Modal Dialoge Box for view and download erros-->
-<div class="modal fade" id="modalalipayterms" role="dialog" aria-labelledby="alipayterms" tabindex="-1" aria-modal="true">
-    <div class="modal-dialog modal modal-dialog-centered modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title" id="alipayterms">Payment Terms & Conditions</h2>
-            </div>
-            <div class="modal-body">
-                <div class="container-fluid content">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
-            </div>
-        </div>
+  <div class="header">
+    <div class="header-left">
+      <h1>// MEETING TRANSCRIBER</h1>
+      <p>live speech-to-text &mdash; no data leaves your browser</p>
     </div>
+    <div class="browser-badge" id="browserBadge">Chrome / Edge required</div>
+  </div>
+
+  <div class="browser-warning" id="browserWarning">
+    Your browser does not support the Web Speech API. Please open this in Google Chrome or Microsoft Edge.
+  </div>
+
+  <div class="meeting-info">
+    <div class="field">
+      <label>Meeting Name</label>
+      <input type="text" id="meetingName" placeholder="e.g. Staff Meeting" />
+    </div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="meetingDate" />
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-record" id="recordBtn" onclick="toggleRecording()">
+      <span class="dot"></span>
+      <span id="recordLabel">START RECORDING</span>
+    </button>
+    <button class="btn-clear" onclick="clearTranscript()">CLEAR</button>
+    <div class="status-area">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Ready</span>
+      <span class="timer" id="timer"></span>
+    </div>
+  </div>
+
+  <div class="transcript-panel">
+    <div class="panel-header">
+      <span class="panel-title">Live Transcript</span>
+      <span class="word-count" id="wordCount">0 words</span>
+    </div>
+    <div class="transcript-body" id="transcriptBody">
+      <div class="placeholder-text" id="placeholderText">
+        <span>Press START RECORDING and allow microphone access.</span>
+        <span>Speak clearly &mdash; text will appear here in real time.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy-panel">
+    <div class="copy-actions">
+      <button class="btn-copy" id="copyBtn" onclick="copyTranscript()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        COPY TRANSCRIPT
+      </button>
+      <button class="btn-copy" id="copyWithPromptBtn" onclick="copyWithPrompt()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        COPY WITH AI PROMPT
+      </button>
+      <span class="copy-hint">then paste into Claude.ai</span>
+    </div>
+    <div class="prompt-box">
+      <div class="prompt-label">AI Summary Prompt (auto-included with "Copy with AI Prompt")</div>
+      <div class="prompt-text" id="promptPreview">Please summarize the following meeting transcript. Include:
+
+1. ATTENDEES & TOPICS: Who was mentioned and what subjects were covered.
+2. KEY DECISIONS: Any decisions that were made during the meeting.
+3. ACTION ITEMS: Specific tasks, owners, and deadlines if mentioned.
+4. FULL SUMMARY: A concise narrative summary of the entire meeting.
+
+Transcript:
+---</div>
+      <button class="btn-copy-prompt" id="copyPromptBtn" onclick="copyPromptOnly()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        COPY PROMPT ONLY
+      </button>
+    </div>
+  </div>
+
+  <div class="footer-note">All processing is local. No audio is uploaded or stored.</div>
+
 </div>
 
-<div class="ribbon-overlay-wrapper ribbons-modal modal-popup-wrapper">
-        <div class="modal fade" id="ribbonlearnmore-bluebanner" role="dialog" aria-labelledby="blueBannerModalLabel"
-            aria-describedby="blueBannerModalDesc" tabindex="-1" aria-modal="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-                <div ribbon-overlay-popup-outer class="modal-learnmoredetails">
+<script>
+  // Set default date
+  document.getElementById('meetingDate').valueAsDate = new Date();
 
-                </div>
-            </div>
-        </div>
-    </div>
+  // Browser support check
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    document.getElementById('browserWarning').style.display = 'block';
+    document.getElementById('recordBtn').disabled = true;
+    document.getElementById('recordBtn').style.opacity = '0.4';
+    document.getElementById('browserBadge').style.color = '#ef9a9a';
+    document.getElementById('browserBadge').style.borderColor = '#ef5350';
+  }
 
+  let recognition = null;
+  let isRecording = false;
+  let finalTranscript = '';
+  let segments = []; // {time, text}
+  let timerInterval = null;
+  let startTime = null;
+  let restartTimeout = null;
 
-<form name="accessiblityForm">
-		<input type="hidden" id="accesibility_refreshScreenReaderBufferField" name="accesibility_refreshScreenReaderBufferField" value=""/>
-	</form>
-	<div id="ariaStatusMsg" class="skip" role="status" aria-relevant="text" aria-live="polite"></div>
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const h = Math.floor(m / 60);
+    const ss = String(s % 60).padStart(2, '0');
+    const mm = String(m % 60).padStart(2, '0');
+    return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
 
-	<script type="text/javascript">
-		/*<![CDATA[*/
-		
-		var ACC = { config: {} };
-			ACC.config.contextPath = '\/asb2bstorefront';
-			ACC.config.encodedContextPath = '\/asb2bstorefront\/asb2b\/en_US\/USD';
-			ACC.config.commonResourcePath = '\/asb2bstorefront\/_ui\/responsive\/common';
-			ACC.config.themeResourcePath = '\/asb2bstorefront\/_ui\/responsive\/theme-apple';
-			ACC.config.siteResourcePath = '\/asb2bstorefront\/_ui\/responsive\/site-asb2b';
-			ACC.config.rootPath = '\/asb2bstorefront\/_ui\/responsive';
-			ACC.config.CSRFToken = '27343630-2fdc-4b23-89a9-909728d27566';
-			ACC.pwdStrengthVeryWeak = 'Very weak';
-			ACC.pwdStrengthWeak = 'Weak';
-			ACC.pwdStrengthMedium = 'Medium';
-			ACC.pwdStrengthStrong = 'Strong';
-			ACC.pwdStrengthVeryStrong = 'Very strong';
-			ACC.pwdStrengthUnsafePwd = 'password.strength.unsafepwd';
-			ACC.pwdStrengthTooShortPwd = 'Too short';
-			ACC.pwdStrengthMinCharText = 'Minimum length is %d characters';
-			ACC.accessibilityLoading = 'Loading... Please wait...';
-			ACC.accessibilityStoresLoaded = 'Stores loaded';
-			ACC.apsResourcePath = 'https:\/\/payments.apple.com';
-			ACC.pcsResourcePath = 'https:\/\/wpc-content.apple.com';
+  function getTimestamp() {
+    if (!startTime) return '00:00';
+    return formatTime(Date.now() - startTime);
+  }
 
-			
-			ACC.autocompleteUrl = '\/asb2bstorefront\/asb2b\/en_US\/USD\/search\/autocompleteSecure';
+  function updateWordCount() {
+    const words = finalTranscript.trim().split(/\s+/).filter(w => w.length > 0).length;
+    document.getElementById('wordCount').textContent = `${words} word${words !== 1 ? 's' : ''}`;
+  }
 
-			
-			ACC.config.loginUrl = '\/asb2bstorefront\/asb2b\/en_US\/USD\/login';
+  function renderTranscript(interimText = '') {
+    const body = document.getElementById('transcriptBody');
+    const placeholder = document.getElementById('placeholderText');
 
-			
-			ACC.config.authenticationStatusUrl = '\/asb2bstorefront\/asb2b\/en_US\/USD\/authentication\/status';
+    if (segments.length === 0 && !interimText) {
+      placeholder.style.display = '';
+      return;
+    }
+    placeholder.style.display = 'none';
 
-			
-		/*]]>*/
-	</script>
-	<script type="text/javascript">
-	/*<![CDATA[*/
-	ACC.addons = {};	//JS namespace for addons properties
+    let html = '';
+    for (const seg of segments) {
+      html += `<div class="transcript-segment">
+        <div class="segment-time">${seg.time}</div>
+        <div class="segment-text">${escapeHtml(seg.text)}</div>
+      </div>`;
+    }
+    if (interimText) {
+      html += `<div class="transcript-segment">
+        <div class="segment-time">${getTimestamp()}</div>
+        <div class="segment-text interim-text">${escapeHtml(interimText)}</div>
+      </div>`;
+    }
+    body.innerHTML = html;
+    body.scrollTop = body.scrollHeight;
+    updateWordCount();
+  }
 
-	
-		ACC.addons['asb2bacceleratoraddon'] = [];
-		
-		ACC.addons['asb2bassistedservicesstorefront'] = [];
-		
-		ACC.addons['configurablebundleaddon'] = [];
-		
-		ACC.addons['b2bacceleratoraddon'] = [];
-		
-		ACC.addons['assistedservicestorefront'] = [];
-		
-				ACC.addons['assistedservicestorefront']['asm.timer.min'] = 'min';
-			
-		ACC.addons['commerceorgaddon'] = [];
-		
-	/*]]>*/
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function setStatus(state, text) {
+    const dot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    dot.className = 'status-dot' + (state === 'active' ? ' active' : state === 'error' ? ' error' : '');
+    statusText.textContent = text;
+  }
+
+  function startRecognition() {
+    if (!SpeechRecognition) return;
+
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+      setStatus('active', 'Listening...');
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result.isFinal) {
+          const text = result[0].transcript.trim();
+          if (text) {
+            segments.push({ time: getTimestamp(), text });
+            finalTranscript += (finalTranscript ? ' ' : '') + text;
+          }
+          renderTranscript('');
+        } else {
+          interim += result[0].transcript;
+        }
+      }
+      if (interim) renderTranscript(interim);
+    };
+
+    recognition.onerror = (event) => {
+      if (event.error === 'no-speech') return; // common, ignore
+      if (event.error === 'not-allowed') {
+        setStatus('error', 'Mic access denied');
+        stopRecording();
+        return;
+      }
+      setStatus('error', `Error: ${event.error}`);
+    };
+
+    recognition.onend = () => {
+      // Auto-restart if still supposed to be recording
+      if (isRecording) {
+        setStatus('active', 'Reconnecting...');
+        restartTimeout = setTimeout(() => {
+          if (isRecording) startRecognition();
+        }, 300);
+      }
+    };
+
+    recognition.start();
+  }
+
+  function toggleRecording() {
+    if (!SpeechRecognition) return;
+    if (!isRecording) {
+      startRecording();
+    } else {
+      stopRecording();
+    }
+  }
+
+  function startRecording() {
+    isRecording = true;
+    startTime = Date.now();
+
+    const btn = document.getElementById('recordBtn');
+    btn.classList.add('recording');
+    document.getElementById('recordLabel').textContent = 'STOP RECORDING';
+
+    timerInterval = setInterval(() => {
+      document.getElementById('timer').textContent = formatTime(Date.now() - startTime);
+    }, 1000);
+
+    startRecognition();
+  }
+
+  function stopRecording() {
+    isRecording = false;
+
+    if (recognition) {
+      recognition.stop();
+      recognition = null;
+    }
+    clearTimeout(restartTimeout);
+    clearInterval(timerInterval);
+
+    const btn = document.getElementById('recordBtn');
+    btn.classList.remove('recording');
+    document.getElementById('recordLabel').textContent = 'START RECORDING';
+    setStatus('', 'Stopped');
+    renderTranscript('');
+  }
+
+  function clearTranscript() {
+    if (isRecording) stopRecording();
+    finalTranscript = '';
+    segments = [];
+    document.getElementById('timer').textContent = '';
+    document.getElementById('wordCount').textContent = '0 words';
+    document.getElementById('placeholderText').style.display = '';
+    document.getElementById('transcriptBody').innerHTML = document.getElementById('placeholderText').outerHTML;
+    document.getElementById('placeholderText').style.display = '';
+    setStatus('', 'Ready');
+    renderTranscript('');
+  }
+
+  function buildHeader() {
+    const name = document.getElementById('meetingName').value.trim() || 'Meeting';
+    const date = document.getElementById('meetingDate').value || new Date().toISOString().split('T')[0];
+    return `MEETING: ${name}\nDATE: ${date}\n\n`;
+  }
+
+  function getPrompt() {
+    return `Please summarize the following meeting transcript. Include:
+
+1. ATTENDEES & TOPICS: Who was mentioned and what subjects were covered.
+2. KEY DECISIONS: Any decisions that were made during the meeting.
+3. ACTION ITEMS: Specific tasks, owners, and deadlines if mentioned.
+4. FULL SUMMARY: A concise narrative summary of the entire meeting.
+
+Transcript:
+---`;
+  }
+
+  function flashBtn(id) {
+    const btn = document.getElementById(id);
+    btn.classList.add('copied');
+    const orig = btn.innerHTML;
+    btn.innerHTML = btn.innerHTML.replace(/(COPY[^<]*)/,  'COPIED');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = orig;
+    }, 1800);
+  }
+
+  function copyTranscript() {
+    if (!finalTranscript.trim()) { alert('Nothing to copy yet.'); return; }
+    const text = buildHeader() + finalTranscript;
+    navigator.clipboard.writeText(text).then(() => flashBtn('copyBtn'));
+  }
+
+  function copyWithPrompt() {
+    if (!finalTranscript.trim()) { alert('Nothing to copy yet.'); return; }
+    const text = getPrompt() + '\n\n' + buildHeader() + finalTranscript;
+    navigator.clipboard.writeText(text).then(() => flashBtn('copyWithPromptBtn'));
+  }
+
+  function copyPromptOnly() {
+    navigator.clipboard.writeText(getPrompt()).then(() => flashBtn('copyPromptBtn'));
+  }
+
+  // Init render
+  renderTranscript('');
 </script>
-<script type="text/javascript"
-					        src="/asb2bstorefront/_ui/responsive/common/js/bundles/generatedVariables.min.js"
-					        integrity="sha384-GhdFjKoxIIhPCCJoJQOahIu+2Oe0dybKc2nuDSSbfwPyOl4YjzEEhTDl54jTF+Ty"
-					        crossorigin="anonymous"></script>
-				<span id="datepicker-language" hidden>en</span>
-<span id="datepicker-country" hidden>US</span>
-<span id="datepicker-key-months" hidden>Months</span>
-<span id="datepicker-key-showmonths" hidden>Show months</span>
-<span id="datepicker-key-showyears" hidden>Show years</span>
-<span id="datepicker-key-showdecades" hidden>Show decades</span>
-<span id="datepicker-key-showcenturies" hidden>Show centuries</span>
-<span id="datepicker-key-showmillenia" hidden>Show millenia</span>
-<span id="datepicker-key-showpreviousmonth" hidden>Show previous month</span>
-<span id="datepicker-key-shownextmonth" hidden>Show next month</span>
-<span id="datepicker-key-showpreviousyear" hidden>Show previous year</span>
-<span id="datepicker-key-shownextyear" hidden>Show next year</span>
-<span id="datepicker-key-showpreviousdecade" hidden>Show previous decade</span>
-<span id="datepicker-key-shownextdecade" hidden>Show next decade</span>
-<span id="datepicker-key-showpreviouscentury" hidden>Show previous century</span>
-<span id="datepicker-key-shownextcentury" hidden>Show next century</span>
-<span id="datepicker-key-showpreviousmillenium" hidden>Show previous millenium</span>
-<span id="datepicker-key-shownextmillenium" hidden>Show next millenium</span>
-<span id="datepicker-key-selectedmonth" hidden>Selected month</span>
-<span id="datepicker-key-today" hidden>Today</span>
-<span id="datepicker-key-selected" hidden>Selected</span>
-
-
-<script type="text/javascript"
-                        src="/asb2bstorefront/_ui/responsive/common/js/bundles/sri-monitor.min.js?v=1772054635432"
-                        integrity="sha384-UtA7MEfAwpZ2J1t683AK5mG9AaehhojHuKH9wFxMHNvhp97v81fsIzbjGkb7jQ61"
-                        crossorigin="anonymous"
-                        onerror="console.error('SRI Monitor failed to load:', this.src)"
-                        ></script>
-            <script type="text/javascript"
-                        src="/asb2bstorefront/_ui/responsive/common/js/bundles/apple_responsive_script.bundle.min.js?v=1772054635432"
-                        integrity="sha384-7PSlRvBWab9SfxVRG0Cwnh4b4CzbUFj+v2SVhyOQLBFBYaqKdVJA5tA7DtHWvV+7"
-                        crossorigin="anonymous"
-                        onerror="console.error('Main bundle failed to load:', this.src)"></script>
-            <script type="text/javascript"
-                        src="/asb2bstorefront/_ui/responsive/common/js/bundles/addons_responsive.bundle.min.js?v=1772054635432"
-                        integrity="sha384-AQJoiECfjvRxBWeKBmld/FWgjY1/D7l/toxMcGEjghFi54Yl/1AP7nLJ4y4/2rIr"
-                        crossorigin="anonymous"
-                        onerror="console.error('Addon bundle failed to load:', this.src)"></script>
-            <script type="text/javascript"
-		                        src="/asb2bstorefront/_ui/responsive/common/js/bundles/apg3ds.min.js?v=1772054635432"
-		                        integrity="sha384-5RsylLugei/PK0snqUy3ekNGm3C7z6/YmpcwblWUDI31Yodd6bsFyAHBNhbmUdz8"
-		                        crossorigin="anonymous"></script>
-		            <script type="text/javascript"
-		                        src="/asb2bstorefront/_ui/responsive/common/js/bundles/mass-order-apg3ds.min.js?v=1772054635432"
-		                        integrity="sha384-mc8iDK9DxQpYR5OizaMFeXJtk1BHU4UJX2eWyVKTNg3taIN74Zr9omFNUdu2QTgv"
-		                        crossorigin="anonymous"></script>
-		            
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		<script type="text/javascript">
-			var businessSegment  		= 'EDU-K12', 
-				orderId 		 		= '';
-				orderConfirmation		= false;
-		</script>
-
-			
-		<script type="text/javascript">
-					var s_account="applestorewwreseller";
-		</script>
-		
-		
-		
-			
-				
-				
-				
-					
-						<script src="/asb2bstorefront/_ui/responsive/common/js/bundles/AppMeasurement.min.js"
-								integrity="sha384-PzXkyyBWHtUTSM4sp/B1VnufO0LFa7uWPSMyW5jrSBS7HrczDWkVvmJVJOpkLve3"
-								crossorigin="anonymous"></script>
-					
-					
-				
-			
-			
-		
-		<script type="text/javascript">
-			if (typeof s_gi === 'function') {
-			/* Page identification tags*/
-			s.pageName="Page Not Found Error Page";
-			s.server="ecommerce2.apple.com";
-			s.channel="B2B";
-			s.charSet="UTF-8";
-			s.currencyCode="USD";
-			s.pageType="";
-			s.prop1="";
-			s.prop2="AOS: SAP Commerce";
-			s.prop3="5600-USA";
-			s.prop4="US";
-			s.prop5="ZY-Purchaser";
-			s.prop6="";
-			s.prop7="";
-			s.prop8="EDU";
-			s.prop9="EDU-K12";
-			s.prop10=window.subSegmentIDs ? window.subSegmentIDs :  '';
-			s.prop14="Apple Store for Education Institution";
-			s.prop25="en_US";
-            s.trackingServerSecure="securemetrics.apple.com"
-            s.trackingServer="metrics.apple.com"
-
-			/* eCommerce tags */
-			s.campaign="";
-			s.state="";
-			s.zip="";
-
-
-			s.products="";
-			s.events="";
-			s.purchaseID="";
-
-			s.eVar1="";
-			s.eVar2="";
-			s.eVar3="AOS: SAP Commerce";
-			s.eVar4="";
-			s.eVar5="";
-
-			s.linkInternalFilters="javascript:,epp.apple.com,storeint.apple.com,store.apple.com,ecommerce2.apple.com,#";
-
-			//ametrics.mark();
-
-			/************* DO NOT ALTER ANYTHING BELOW THIS LINE ! **************/
-			var s_code=s.t();if(s_code)document.write(s_code);
-			}
-		//]]>
-		</script>
-		<script>
-		orderConfirmation 		= "Page Not Found Error Page" === 'Order Summary';
-		(function(){
-			if(orderConfirmation && orderId) {
-				
-				
-				
-				
-				
-			}
-			function trackLoadEvent(obj, linkName, events, eVar10, eVar11, eVar13, eVar14, eVar15) {
-				if (typeof s_gi === 'function') {
-					var s=s_gi(s_account);
-					//targeted marketing evars
-					s.eVar10 = eVar10 ? eVar10 : '';
-					s.eVar11 = eVar11 ? eVar11 : '';
-					s.eVar12 = orderId;
-					
-					//cross sell order evars
-					s.eVar14 = eVar14 ? eVar14 : '';
-					s.eVar15 = eVar15 ? eVar15 : '';
-					
-					s.events = events;
-					s.linkTrackVars = 'prop1,prop2,prop3,prop4,prop5,prop6,prop7,prop8,prop9,eVar10,eVar11,eVar12,eVar13,eVar14,eVar15';
-					s.linkTrackEvents = 'event10,event11,event12'; 
-					s.tl(obj,'o',s.pageName + ' - ' + linkName);
-				}
-				return true;
-			}
-		})();
-		
-		function trackClickEvent(obj, linkName) {
-			//Pass the obj as true if click event does not take the user out of the page.
-
-			if (typeof s_gi === 'function') {
-				var s=s_gi(s_account);
-				s.linkTrackVars='prop1,prop2,prop3,prop4,prop5,prop6,prop7,prop8,prop9,prop25';
-				s.linkTrackEvents='None';
-				s.tl(obj,'o',s.pageName + ' - ' + linkName);
-			}
-			return true;
-		}
-		</script>  
-
-
 </body>
-
 </html>
